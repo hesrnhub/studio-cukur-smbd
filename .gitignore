@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+*/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment variables
+.env*
+*/.env*
+!.env.example
+!*/.env.example
+
+# Build outputs
+dist/
+*/dist/
+dist-ssr/
+build/
+*/build/
+
+# Editor & OS files
+.DS_Store
+Thumbs.db
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Logs
+logs/
+*.log
+
+.env
+backend/node_modules
+backend/.env
+database
+docker-compose.yml
+forserver.md
+cloudflare_tunnel_guide.md
+
+.postman/
+postman/
+backup.sql

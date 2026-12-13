@@ -1,0 +1,320 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-label: "Space Grotesk", sans-serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #fdfdfc;
+  --color-secondary: #a7c9f8;
+  /* biru muda */
+  --color-secondary-container: #274b73;
+  /* biru tua */
+  --color-on-secondary-container: #99bbe9;
+  /* biru muda tp tuaan dikit*/
+  --color-surface: #141313;
+  --color-surface-container: #201f1f;
+  --color-surface-container-high: #2b2a2a;
+  --color-surface-container-highest: #363434;
+  --color-surface-container-low: #1c1b1b;
+  --color-surface-container-lowest: #0f0e0e;
+  --color-on-surface: #e6e1e1;
+  --color-on-surface-variant: #c4c7c8;
+  --color-outline: #8e9192;
+  --color-outline-variant: #444748;
+  --color-error: #b85454;
+  --color-on-primary: #2f3131;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
+  scrollbar-gutter: stable;
+}
+
+/* Scrollbar Standar Normal untuk Customer & Global */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.5);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.8);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.5) rgba(0, 0, 0, 0.08);
+}
+
+/* Cegah browser mengubah warna background input saat autocomplete / autofill / focus */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #0f141c inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+@keyframes fadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeSlide {
+  animation: fadeSlide 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-cardFadeIn {
+  animation: cardFadeIn 0.5s ease-out both;
+}
+
+.homescreen-metallic-flow {
+  background-color: #8a919d;
+  background-image:
+    /* Interactive cursor spotlight yang dinamis mengikuti gerakan kursor pengguna */
+    radial-gradient(650px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh), rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 35%, transparent 70%),
+    /* Specular light highlight di bagian paling atas (Hero) */
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+    /* Metallic shimmer reflection di area Pricelist */
+    radial-gradient(ellipse 65% 35% at 85% 30%, rgba(255, 255, 255, 0.2) 0%, transparent 55%),
+    /* Kontras pencahayaan metalik di area Antrean */
+    radial-gradient(ellipse 70% 40% at 15% 65%, rgba(0, 0, 0, 0.12) 0%, transparent 60%),
+    /* Pendar halus di area bawah (About Us) */
+    radial-gradient(ellipse 90% 35% at 50% 100%, rgba(0, 0, 0, 0.18) 0%, transparent 70%),
+    /* Gradasi semi-aluminium menyambung dari atas (silver aluminium) ke bawah (deep gunmetal) */
+    linear-gradient(180deg,
+      #dbe1e8 0%,
+      /* Beranda / Hero: silver aluminium cerah */
+      #c4cbcd 26%,
+      /* Pricelist: titanium aluminium */
+      #a6aebb 52%,
+      /* Antrean: mid steel aluminium */
+      #89919e 78%,
+      /* About Us awal: dark slate aluminium */
+      #6c7380 100%
+      /* About Us & Footer: brushed deep aluminium */
+    ),
+    /* Tekstur brushed aluminium conical */
+    url('/metallic-bg.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.cursor-spotlight-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: radial-gradient(600px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(255, 255, 255, 0.05) 35%,
+      transparent 70%);
+  mix-blend-mode: overlay;
+}
+
+@media (max-width: 768px) {
+  .cursor-spotlight-overlay {
+    background: radial-gradient(320px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh),
+        rgba(255, 255, 255, 0.22) 0%,
+        rgba(255, 255, 255, 0.08) 40%,
+        transparent 75%);
+  }
+}
+
+.customer-metallic-flow {
+  position: relative;
+  background-color: transparent;
+  scroll-snap-type: none !important;
+  scroll-behavior: auto;
+  overflow-x: hidden;
+  max-width: 100%;
+  width: 100%;
+}
+
+.customer-metallic-flow::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #8a919d;
+  background-image:
+    /* Interactive cursor spotlight yang dinamis mengikuti gerakan kursor pengguna */
+    radial-gradient(650px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh), rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0.12) 35%, transparent 70%),
+    /* Specular light highlight di bagian atas */
+    radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+    /* Metallic shimmer reflection di sisi kanan */
+    radial-gradient(ellipse 65% 35% at 85% 25%, rgba(255, 255, 255, 0.2) 0%, transparent 55%),
+    /* Soft shadow contrast metallic di sisi kiri */
+    radial-gradient(ellipse 70% 40% at 15% 65%, rgba(0, 0, 0, 0.12) 0%, transparent 60%),
+    /* Pendar bawah */
+    radial-gradient(ellipse 90% 35% at 50% 100%, rgba(0, 0, 0, 0.18) 0%, transparent 70%),
+    /* Gradasi semi-aluminium vertikal */
+    linear-gradient(180deg,
+      #dbe1e8 0%,
+      /* silver aluminium cerah */
+      #c4cbcd 26%,
+      /* titanium aluminium */
+      #a6aebb 52%,
+      /* mid steel aluminium */
+      #89919e 78%,
+      /* dark slate aluminium */
+      #6c7380 100%
+      /* brushed deep aluminium */
+    ),
+    /* Tekstur brushed aluminium conical */
+    url('/metallic-bg.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Mobile: sesuaikan ukuran spotlight dinamis pada layar kecil */
+@media (max-width: 768px) {
+  .customer-metallic-flow::before {
+    background-image:
+      /* Interactive dynamic spotlight following finger/touch or ambient light on mobile */
+      radial-gradient(340px circle at var(--cursor-x, 50vw) var(--cursor-y, 35vh), rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.18) 40%, transparent 75%),
+      /* Specular light highlight di bagian atas */
+      radial-gradient(ellipse 90% 40% at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 60%),
+      /* Metallic shimmer reflection di sisi kanan */
+      radial-gradient(ellipse 65% 35% at 85% 25%, rgba(255, 255, 255, 0.22) 0%, transparent 55%),
+      /* Soft shadow contrast metallic di sisi kiri */
+      radial-gradient(ellipse 70% 40% at 15% 65%, rgba(0, 0, 0, 0.14) 0%, transparent 60%),
+      /* Pendar bawah */
+      radial-gradient(ellipse 90% 35% at 50% 100%, rgba(0, 0, 0, 0.18) 0%, transparent 70%),
+      /* Gradasi semi-aluminium vertikal */
+      linear-gradient(180deg,
+        #dbe1e8 0%,
+        /* silver aluminium cerah */
+        #c4cbcd 26%,
+        /* titanium aluminium */
+        #a6aebb 52%,
+        /* mid steel aluminium */
+        #89919e 78%,
+        /* dark slate aluminium */
+        #6c7380 100%
+        /* brushed deep aluminium */
+      ),
+      /* Tekstur brushed aluminium conical */
+      url('/metallic-bg.jpg');
+  }
+}
+
+body {
+  background-color: #121315;
+  color: #1a1e24;
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@keyframes pulse-subtle {
+
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.6;
+    transform: scale(0.92);
+  }
+}
+
+@layer components {
+  .metallic-glass {
+    background: linear-gradient(135deg, rgba(62, 76, 96, 0.88) 0%, rgba(42, 54, 71, 0.94) 100%);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 10px 25px -5px rgba(0, 0, 0, 0.25),
+      0 4px 6px -2px rgba(0, 0, 0, 0.1),
+      inset 0 1px 1px 0 rgba(255, 255, 255, 0.22);
+    transition: all 0.25s ease-out;
+  }
+
+  .metallic-glass:hover {
+    border-color: rgba(255, 255, 255, 0.26);
+    transform: translateY(-2px);
+    box-shadow:
+      0 16px 30px -6px rgba(0, 0, 0, 0.35),
+      inset 0 1px 2px 0 rgba(255, 255, 255, 0.32);
+  }
+
+  .metallic-glass:active {
+    transform: scale(0.99);
+  }
+
+  /* Tactile reactive feedback for small cards and buttons on mobile */
+  .metallic-card-tactile {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+  }
+
+  .metallic-card-tactile:active {
+    transform: scale(0.975);
+  }
+
+  .live-dot {
+    animation: pulse-subtle 2s infinite ease-in-out;
+  }
+
+  .panel-steel {
+    background: linear-gradient(to bottom, #2b3543, #242c38);
+  }
+
+  .vignette {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .live-dot,
+  .animate-cardFadeIn,
+  .animate-fadeSlide {
+    animation: none;
+  }
+}
